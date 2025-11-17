@@ -2,7 +2,7 @@
 ![screenshot](https://github.com/charlieamer/python-remote-desktop-and-control/blob/master/images/ss.png?raw=true)
 
 
-This is my own python version of a software similar to "TeamViewer", "Ammyy Admin", "AnyDesk", etc. This software allows you to controll other computer via network. Such software can be used to work over distance, help others with technical difficulties remotely, etc. We are not responsible for any damage this software has done to any computer. Use it at your own risk.
+This is my own python version of a software similar to "TeamViewer", "Ammyy Admin", "AnyDesk", etc. This software allows you to control other computer via network. Such software can be used to work over distance, help others with technical difficulties remotely, etc. We are not responsible for any damage this software has done to any computer. Use it at your own risk.
 
 # Overview
 This software connects directly to the same software on another computer via TCP (which means, in some cases you'll have to set-up port forwarding. Default port is 5005). Both controller and the one being controlled can be both server and client (not at the same time though). As a controller, you can send keyboard and mouse input to controllee. Controller can also choose some parameters of session such as which monitor is streamed (all monitors can be streamed at the same time as well), stream quality, etc.
@@ -28,6 +28,36 @@ optional arguments:
 ```
 
 # Known issues
-* Platforms other then windows are not tested. In theory this should work.
+* Platforms other than Windows are not tested. In theory this should work.
 * You don't see mouse in controllee's mouse. You should just blindly trust that it is there.
-* In case of multiple montior setup, a mouse can stop between the monitors when moving. If that happens controllee must either move the mouse manually a bit, or restart the software.
+* In case of multiple monitor setup, a mouse can stop between the monitors when moving. If that happens controllee must either move the mouse manually a bit, or restart the software.
+
+# Security Warnings
+
+**IMPORTANT: Please read these security considerations before using this software:**
+
+* **No encryption by default**: All data, including screenshots and keyboard/mouse input, is transmitted without encryption. Anyone on the network can intercept this data.
+* **No authentication**: There is no built-in authentication mechanism. Anyone who can connect to your port can control your computer.
+* **Remote control risks**: This software gives complete keyboard and mouse control to the remote party. Only use with trusted individuals.
+* **Firewall exposure**: Opening ports for this software may expose your computer to unauthorized access.
+* **Use in trusted networks only**: Only use this software on trusted, private networks (not public WiFi).
+
+**Security Best Practices:**
+* Use a VPN or SSH tunnel for connections over the internet
+* Use firewall rules to restrict connections to known IP addresses
+* Only run when needed, and close immediately after use
+* Never share connection details publicly
+* Consider implementing SSL/TLS encryption (see config.py for SSL settings)
+* Monitor active connections and terminate suspicious sessions immediately
+
+**We are not responsible for any security breaches, data loss, or damage resulting from the use of this software. Use at your own risk.**
+
+# Configuration
+
+The software now includes a `config.py` file for centralized configuration management:
+* Network settings (host, port, timeouts)
+* Display quality settings (JPEG quality, scale, monitor selection)
+* Security settings (SSL, authentication, IP restrictions)
+* Logging configuration
+
+You can override default settings by creating a `config_override.py` file with your custom values.

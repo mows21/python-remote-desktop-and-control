@@ -1,0 +1,16 @@
+# Python Remote Desktop and Control (PRDAC) Dependencies
+
+# Networking framework for async connections
+twisted>=23.10.0
+
+# Screen capture library
+mss>=9.0.1
+
+# Image processing library
+pillow>=10.0.0
+
+# Mouse and keyboard control
+pynput>=1.7.6
+
+# SSL/TLS support for secure connections
+pyOpenSSL>=23.2.0

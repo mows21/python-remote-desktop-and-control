@@ -123,3 +123,98 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+
+# ============================================================================
+# IDE / Editors
+# ============================================================================
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+\#*\#
+.\#*
+
+# Eclipse
+.project
+.pydevproject
+.settings/
+
+
+# ============================================================================
+# Operating System
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+
+# ============================================================================
+# Project Specific - PRDAC
+# ============================================================================
+
+# SSL Certificates and Keys
+*.crt
+*.key
+*.pem
+*.pfx
+*.p12
+certs/
+certificates/
+
+# Configuration Overrides
+config_override.py
+config.local.py
+*.local.py
+
+# Session data
+sessions/
+*.session
+
+# Screenshots and temporary images
+screenshots/
+temp/
+tmp/
+
+# Database files (if added in future)
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+
+# Security sensitive files
+secrets.py
+credentials.py
+auth.py
